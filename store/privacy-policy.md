@@ -6,12 +6,13 @@ Click Counter is a browser extension that counts clicks, filled input fields and
 
 ## What the extension stores
 
-Only while you have started a measurement, the extension keeps:
+The extension only works in tabs where you click its icon. Only while you have started a measurement, it keeps:
 
 - the number of clicks,
 - a list of the input fields you changed, so each field is counted only once (the page address plus the field's name or position, never what you typed),
 - the start and stop time,
 - the label you give the run,
+- the website name (host, e.g. `example.com`) where the run took place,
 - your setting for showing the on-page overlay.
 
 ## Where it is stored
