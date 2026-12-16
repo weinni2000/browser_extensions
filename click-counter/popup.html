@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 13px system-ui, sans-serif; width: 340px; margin: 10px; color: #222; }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    label { display: block; margin-bottom: 8px; }
+    input[type=text] { width: 100%; box-sizing: border-box; padding: 4px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; text-align: center; }
+    .stat { background: #f2f2f2; border-radius: 6px; padding: 6px 0; }
+    .stat b { display: block; font-size: 18px; }
+    .btns { display: flex; gap: 6px; margin-bottom: 8px; }
+    button { flex: 1; padding: 5px; cursor: pointer; }
+    #toggle.running { background: #d9534f; color: #fff; border-color: #c9302c; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; }
+    th, td { text-align: left; padding: 2px 4px; border-bottom: 1px solid #eee; }
+    td.n, th.n { text-align: right; }
+    .muted { color: #888; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Click Counter</h1>
+  <label>Task label <input type="text" id="label" placeholder="e.g. create invoice (old flow)"></label>
+  <div class="btns">
+    <button id="toggle">Start</button>
+    <button id="reset">Reset</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="clicks">0</b>clicks</div>
+    <div class="stat"><b id="fields">0</b>fields</div>
+    <div class="stat"><b id="time">0:00</b>time</div>
+  </div>
+  <label><input type="checkbox" id="overlay"> Show overlay on pages</label>
+
+  <div class="row">
+    <strong>Runs</strong>
+    <span>
+      <button id="export">Export CSV</button>
+      <button id="clear">Clear</button>
+    </span>
+  </div>
+  <table>
+    <thead><tr><th>Label</th><th class="n">Clicks</th><th class="n">Fields</th><th class="n">Time</th></tr></thead>
+    <tbody id="runs"></tbody>
+  </table>
+  <script src="popup.js"></script>
+</body>
+</html>

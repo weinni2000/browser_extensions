@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1280px; height: 800px; overflow: hidden; font: 14px system-ui, sans-serif; background: #f4f5f7; color: #222; }
+  .bar { height: 56px; background: #fff; border-bottom: 1px solid #e3e4e8; display: flex; align-items: center; padding: 0 28px; gap: 10px; }
+  .crumb { color: #777; } .crumb b { color: #222; }
+  .actions { margin: 20px 28px 0; display: flex; gap: 8px; }
+  .btn { padding: 7px 14px; border-radius: 6px; border: 1px solid #ccc; background: #fff; }
+  .btn.primary { background: #4F46E5; color: #fff; border-color: #4F46E5; }
+  .card { margin: 16px 28px; width: 760px; background: #fff; border: 1px solid #e3e4e8; border-radius: 10px; padding: 28px 32px; }
+  h2 { margin: 0 0 22px; font-size: 22px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 36px; }
+  .f label { display: block; font-size: 12px; color: #666; margin-bottom: 4px; }
+  .f .in { height: 34px; border: 1px solid #d5d6db; border-radius: 6px; padding: 7px 10px; background: #fff; }
+  .f .in.active { border-color: #4F46E5; box-shadow: 0 0 0 3px rgba(79,70,229,.15); }
+  .f .in.empty { color: #aaa; }
+  .full { grid-column: 1 / -1; }
+  .notes { height: 80px; }
+  .popup { position: absolute; top: 14px; right: 40px; width: 362px; height: 332px; border: 0;
+           background: #fff; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.22), 0 0 0 1px rgba(0,0,0,.06); }
+  .cursor { position: absolute; left: 402px; top: 352px; width: 26px; }
+</style>
+</head>
+<body>
+  <div class="bar"><span class="crumb">Contacts / <b>New</b></span></div>
+  <div class="actions"><span class="btn primary">Save</span><span class="btn">Discard</span></div>
+  <div class="card">
+    <h2>Anna Berger</h2>
+    <div class="grid">
+      <div class="f"><label>Email</label><div class="in">anna.berger@example.com</div></div>
+      <div class="f"><label>Phone</label><div class="in">+49 30 1234567</div></div>
+      <div class="f"><label>Company</label><div class="in">Example GmbH</div></div>
+      <div class="f"><label>Job position</label><div class="in active">Project Manager|</div></div>
+      <div class="f"><label>Tags</label><div class="in empty">Add tags…</div></div>
+      <div class="f"><label>Language</label><div class="in empty">German</div></div>
+      <div class="f full"><label>Notes</label><div class="in notes empty">Internal notes…</div></div>
+    </div>
+  </div>
+  <svg class="cursor" viewBox="40 40 62 84"><path d="M50 46 L50 108 L64 94 L76 118 L89 112 L77 88 L97 88 Z" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>
+  <iframe class="popup" src="popup-stub.html?scene=record"></iframe>
+  <script src="chrome-stub.js"></script>
+  <script src="../../click-counter/content.js"></script>
+</body>
+</html>
